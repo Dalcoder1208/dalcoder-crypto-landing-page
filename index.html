@@ -1,0 +1,828 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krypto — Next Generation Crypto Trading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+      *{
+    font-family: "Rubik", sans-serif;
+
+      }
+      body {
+        background: linear-gradient(160deg, #0B0121, #160037);
+        overflow-x: hidden;
+      }
+
+      @keyframes bounce-slow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 4s infinite ease-in-out;
+  }
+
+  .active-btn {
+    background-color: rgba(128, 0, 128, 0.4);
+    border-color: #a855f7;
+  }
+
+    </style>
+  </head>
+
+  <body class="text-white font-[Poppins]">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between px-6 md:px-16 py-4 border-b border-white/10 backdrop-blur-md">
+
+      <div class="text-2xl font-bold text-[#FF4D4D] tracking-wide">Krypto</div>
+
+      <!-- Navbar -->
+      <nav class="hidden md:flex space-x-10 text-sm uppercase">
+        <a href="#" class="hover:text-[#FF4D4D] transition">How It Works</a>
+        <a href="#" class="hover:text-[#FF4D4D] transition">Cryptos</a>
+        <a href="#" class="hover:text-[#FF4D4D] transition">Features</a>
+        <a href="#" class="hover:text-[#FF4D4D] transition">Testimonial</a>
+        <a href="#" class="hover:text-[#FF4D4D] transition">University</a>
+      </nav>
+
+      <div class="flex items-center gap-2 border border-white/20 rounded-md px-2 py-1">
+        <img src="https://flagcdn.com/w20/us.png" alt="USA" class="w-5 h-5" />
+        <span class="text-xs">EN</span>
+      </div>
+
+      <!-- Mobile Menu -->
+      <button id="menu-btn" class="md:hidden text-2xl">☰</button>
+    </header>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden flex flex-col bg-[#0B0121] border-t border-white/10 px-6 py-4 space-y-3 text-sm uppercase">
+      <a href="#" class="hover:text-[#FF4D4D] transition">How It Works</a>
+      <a href="#" class="hover:text-[#FF4D4D] transition">Cryptos</a>
+      <a href="#" class="hover:text-[#FF4D4D] transition">Features</a>
+      <a href="#" class="hover:text-[#FF4D4D] transition">Testimonial</a>
+      <a href="#" class="hover:text-[#FF4D4D] transition">University</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative flex flex-col items-center justify-center text-center py-24 px-6 md:px-20">
+
+      <h1 class="text-3xl md:text-6xl font-bold leading-tight mb-4">
+        Next Generation <br />
+        <span class="text-[#FF4D4D]">Crypto Trading</span>
+      </h1>
+
+      <p class="text-white/70 uppercase text-sm my-10">Crypto Market Starts In</p>
+
+      <div id="countdown" class="flex gap-6 text-[#FF4D4D] text-2xl font-semibold mb-6">
+        <div><span id="days">02</span><p class="text-white/60 text-xs mt-1">DAYS</p></div>
+        <div><span id="hours">12</span><p class="text-white/60 text-xs mt-1">HOURS</p></div>
+        <div><span id="minutes">23</span><p class="text-white/60 text-xs mt-1">MINUTES</p></div>
+        <div><span id="seconds">35</span><p class="text-white/60 text-xs mt-1">SECONDS</p></div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <button id="downloadBtn" class="bg-[#FF4D4D] text-white font-semibold py-3 px-8 rounded-full hover:opacity-90 transition ring-0 focus:ring-4 focus:ring-[#FF4D4D]/60">
+          Download App
+        </button>
+        <button id="tradeBtn" class="border border-[#FF4D4D] text-white font-semibold py-3 px-8 rounded-full hover:bg-[#FF4D4D]/10 transition ring-0 focus:ring-4 focus:ring-[#FF4D4D]/60">
+          Trade Crypto
+        </button>
+      </div>
+
+      <div class="mt-10">
+        <p class="text-sm text-white/60 mb-3">WE ACCEPT</p>
+        <div class="flex justify-center gap-8">
+          <div class="text-orange-400 text-3xl"><img src="Assets/001-bitcoin.png" alt=""></div>
+          <div class="text-gray-300 text-3xl"><img src="Assets/004-Litecoin.png" alt=""></div>
+          <div class="text-blue-400 text-3xl"><img src="Assets/006-chainlink 1.png" alt=""></div>
+          <div class="text-green-400 text-3xl"><img src="Assets/011-siacoins.png" alt=""></div>
+        </div>
+      </div>
+
+      <!-- Floating Coins -->
+      <img src="Assets/coin1.png" class="absolute left-[5%] top-[10%] w-[150px] animate-pulse opacity-80" alt="Bitcoin" />
+      <img src="Assets/coin2.png" class="absolute right-[8%] top-[25%] w-[100px] animate-bounce opacity-80" alt="Litecoin" />
+      <img src="Assets/coin3.png" class="absolute left-[15%] -bottom-[10%] w-[200px] animate-bounce opacity-70" alt="Ethereum" />
+      <img src="Assets/coin4.png" class="absolute right-[15%] bottom-[1%] w-[110px] animate-float-slow opacity-70" alt="Monero" />
+
+    </section>
+
+    <section class="py-20 text-center px-6 md:px-20 bg-gradient-to-b from-[#160037] to-[#0B0121] border-t border-white/10">
+      <h2 class="text-3xl md:text-6xl font-bold mb-3">How to Trade With Krypto</h2>
+      <p class="text-white/60 max-w-xl mx-auto text-sm">
+        Tincidunt id nibh orci nibh justo nulla elementum, sed vel.
+      </p>
+    </section>
+  <section class="bg-[#0c0324] text-white py-20 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-10">
+     
+      <div class="w-full md:w-1/2 relative">
+        <img id="tradeImage" src="Assets/section_bg.png" alt="Trading Chart" class="rounded-xl shadow-lg w-full duration-500" />
+        <button
+          class="absolute inset-0 flex justify-center items-center text-white text-4xl bg-black/40 rounded-xl hover:bg-black/50 transition">
+          ▶
+        </button>
+      </div>
+
+      <div class="w-full md:w-1/2">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">How to Trade With Krypto</h2>
+        <p class="text-gray-300 mb-8">Tincidunt id nibh orci nibh justo nulla elementum, sed vel.</p>
+
+        <div class="space-y-4">
+          <button
+            class="trade-btn w-full flex items-center gap-4 p-4 rounded-full border border-purple-700 hover:bg-purple-800/50 transition active-btn"
+            data-image="Assets/section_bg.png">
+            <span class="w-8 h-8 flex justify-center items-center bg-red-600 rounded-full font-bold">01</span>
+            Create an account
+          </button>
+          <button
+            class="trade-btn w-full flex items-center gap-4 p-4 rounded-full border border-purple-700 hover:bg-purple-800/50 transition"
+            data-image="Assets/section_bg.png">
+            <span class="w-8 h-8 flex justify-center items-center bg-red-600 rounded-full font-bold">02</span>
+            Download platform
+          </button>
+          <button
+            class="trade-btn w-full flex items-center gap-4 p-4 rounded-full border border-purple-700 hover:bg-purple-800/50 transition"
+            data-image="Assets/section_bg.png">
+            <span class="w-8 h-8 flex justify-center items-center bg-red-600 rounded-full font-bold">03</span>
+            Select crypto
+          </button>
+          <button
+            class="trade-btn w-full flex items-center gap-4 p-4 rounded-full border border-purple-700 hover:bg-purple-800/50 transition"
+            data-image="Assets/section_bg.png">
+            <span class="w-8 h-8 flex justify-center items-center bg-red-600 rounded-full font-bold">04</span>
+            Start trading
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <img src="Assets/coin3.png" class="absolute bottom-0 right-10 w-[200px] animate-bounce-slow" alt="Coin">
+  </section>
+
+
+  <!-- AVAILABLE CRYPTOS SECTION -->
+  <section class="relative bg-[#1a1235] py-16 overflow-hidden">
+  
+    <img src="Assets/coin3.png" alt="coin" class="absolute top-10 left-10 w-[120px] animate-bounce-slow opacity-80">
+    <img src="Assets/coin2.png" alt="coin" class="absolute bottom-10 right-12 w-[140px] animate-bounce-slow  opacity-70">
+    <img src="Assets/coin1.png" alt="coin" class="absolute bottom-0 left-1/3 w-[100px] animate-bounce-slow opacity-70">
+    <img src="Assets/coin4.png" alt="coin" class="absolute top-1/1 right-0 w-[90px] animate-bounce-slow  opacity-60">
+
+    <div class="text-center mb-10 relative z-10">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-3">Available Cryptos</h2>
+      <p class="text-gray-300 text-sm md:text-base">
+        Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.
+      </p>
+    </div>
+
+    <!-- Carousel Container -->
+    <div class="relative max-w-6xl mx-auto overflow-hidden z-10">
+      <div id="crypto-carousel" class="flex transition-transform duration-500 ease-in-out">
+     
+        <div class="min-w-[33.3333%] sm:min-w-[50%] md:min-w-[33.3333%] px-2">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-transform duration-300 hover:-translate-y-1 flex flex-col h-[420px]">
+            <img src="Assets/Bitcoin.png" alt="Bitcoin" class="w-full h-[210px] object-cover">
+            <div class="p-4 flex flex-col justify-between flex-grow">
+              <div>
+                <h3 class="font-semibold text-gray-800">Bitcoin</h3>
+                <p class="text-gray-500 mt-1">Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-red-500 font-extrabold  text-2xl ">$43.7K</span>
+                <button class="bg-red-500 text-white font-semibold px-4 py-2 rounded-full hover:bg-red-600 active:scale-95 transition-all shadow-md">
+                  TRADE NOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-[33.3333%] sm:min-w-[50%] md:min-w-[33.3333%] px-2">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-transform duration-300 hover:-translate-y-1 flex flex-col h-[420px]">
+            <img src="Assets/Litecoin.png" alt="Litecoin" class="w-full h-[210px] object-cover">
+            <div class="p-4 flex flex-col justify-between flex-grow">
+              <div>
+                <h3 class="font-semibold text-gray-800">Litecoin</h3>
+                <p class="text-gray-500 mt-1">Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-red-500 font-extrabold  text-2xl">$158</span>
+                <button class="bg-red-500 text-white font-semibold px-4 py-2 rounded-full hover:bg-red-600 active:scale-95 transition-all shadow-md">
+                  TRADE NOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-[33.3333%] sm:min-w-[50%] md:min-w-[33.3333%] px-2">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-transform duration-300 hover:-translate-y-1 flex flex-col h-[420px]">
+            <img src="Assets/Ethereum.png" alt="Ethereum" class="w-full h-[210px] object-cover">
+            <div class="p-4 flex flex-col justify-between flex-grow">
+              <div>
+                <h3 class="font-semibold text-gray-800">Ethereum</h3>
+                <p class="text-gray-500 mt-1">Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-red-500 font-extrabold  text-2xl">$3K</span>
+                <button class="bg-red-500 text-white font-semibold px-4 py-2 rounded-full hover:bg-red-600 active:scale-95 transition-all shadow-md">
+                  TRADE NOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-[33.3333%] sm:min-w-[50%] md:min-w-[33.3333%] px-2">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-transform duration-300 hover:-translate-y-1 flex flex-col h-[420px]">
+            <img src="https://imageio.forbes.com/specials-images/imageserve/671a8d037f033a3e04691f8b/A-photo-of-a-Ripple-cryptocoin-to-show-the-question-posed--what-is-Ripple---/960x0.jpg?format=jpg&width=960" alt="Ripple" class="w-full h-[210px] object-cover">
+            <div class="p-4 flex flex-col justify-between flex-grow">
+              <div>
+                <h3 class="font-semibold text-gray-800">Ripple</h3>
+                <p class="text-gray-500 mt-1">Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-red-500 font-extrabold  text-2xl">$0.54</span>
+                <button class="bg-red-500 text-white font-semibold px-4 py-2 rounded-full hover:bg-red-600 active:scale-95 transition-all shadow-md">
+                  TRADE NOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-[33.3333%] sm:min-w-[50%] md:min-w-[33.3333%] px-2">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-transform duration-300 hover:-translate-y-1 flex flex-col h-[420px]">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-r7hahV_Lo3ItgXnuu85njuu1um-jlxCJ5w&s" alt="Monero" class="w-full h-[210px] object-cover">
+            <div class="p-4 flex flex-col justify-between flex-grow">
+              <div>
+                <h3 class="font-semibold text-gray-800">Monero</h3>
+                <p class="text-gray-500 mt-1">Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-red-500 font-extrabold  text-2xl">$138</span>
+                <button class="bg-red-500 text-white font-semibold px-4 py-2 rounded-full hover:bg-red-600 active:scale-95 transition-all shadow-md">
+                  TRADE NOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-[33.3333%] sm:min-w-[50%] md:min-w-[33.3333%] px-2">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-transform duration-300 hover:-translate-y-1 flex flex-col h-[420px]">
+            <img src="https://st3.depositphotos.com/1454700/16636/i/450/depositphotos_166360618-stock-photo-pixel-dash-concept.jpg" alt="Dash" class="w-full h-[210px] object-cover">
+            <div class="p-4 flex flex-col justify-between flex-grow">
+              <div>
+                <h3 class="font-semibold text-gray-800">Dash</h3>
+                <p class="text-gray-500 mt-1">Tincidunt id nibh orci nibh justo. Purus et turpis nulla elementum, sed vel.</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-red-500 font-extrabold text-2xl">$72</span>
+                <button class="bg-red-500 text-white font-semibold px-4 py-2 rounded-full hover:bg-red-600 active:scale-95 transition-all shadow-md text-lg">
+                  TRADE NOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="prev-btn" class="absolute left-0 top-1/2 -translate-y-1/2 bg-[#2e234d] text-white rounded-full p-3 hover:bg-red-500 transition-all z-20">
+        ❮
+      </button>
+      <button id="next-btn" class="absolute right-0 top-1/2 -translate-y-1/2 bg-[#2e234d] text-white rounded-full p-3 hover:bg-red-500 transition-all z-20">
+        ❯
+      </button>
+    </div>
+  </section>
+
+<section class="bg-[#100827] text-white py-20 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto text-center px-4">
+    <h2 class="text-4xl font-bold mb-2">Attractive Features</h2>
+    <p class="text-gray-400 mb-12">
+      Windfall makes playing the UK's best raffles easy and fun.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+    
+      <div
+        class="flex flex-col items-center text-center bg-[#1a1035] rounded-2xl p-6 shadow-lg hover:-translate-y-2 hover:shadow-purple-700/40 transition duration-300">
+        <div class="bg-[#F24E1E]/10 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-trophy text-3xl text-[#F24E1E]"><img src="Assets/Icons.png" alt=""></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Weekly Trading Contest</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Eu tellus quam id sed ultrices. Integer nunc lectus nisi, erat et ornare risus.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col items-center text-center bg-[#1a1035] rounded-2xl p-6 shadow-lg hover:-translate-y-2 hover:shadow-purple-700/40 transition duration-300">
+        <div class="bg-[#F24E1E]/10 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-percent text-3xl text-[#F24E1E]"><img src="Assets/Icons (1).png" alt=""></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Less Commission On Trade</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Eu tellus quam id sed ultrices. Integer nunc lectus nisi, erat et ornare risus.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col items-center text-center bg-[#1a1035] rounded-2xl p-6 shadow-lg hover:-translate-y-2 hover:shadow-purple-700/40 transition duration-300">
+        <div class="bg-[#F24E1E]/10 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-shield-halved text-3xl text-[#F24E1E]"><img src="Assets/Icons (2).png" alt=""></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Safe And Secure Trading Platform</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Eu tellus quam id sed ultrices. Integer nunc lectus nisi, erat et ornare risus.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col items-center text-center bg-[#1a1035] rounded-2xl p-6 shadow-lg hover:-translate-y-2 hover:shadow-purple-700/40 transition duration-300">
+        <div class="bg-[#F24E1E]/10 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-wallet text-3xl text-[#F24E1E]"><img src="Assets/Icons (3).png" alt=""></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Instant Withdraw Process</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Eu tellus quam id sed ultrices. Integer nunc lectus nisi, erat et ornare risus.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col items-center text-center bg-[#1a1035] rounded-2xl p-6 shadow-lg hover:-translate-y-2 hover:shadow-purple-700/40 transition duration-300">
+        <div class="bg-[#F24E1E]/10 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-coins text-3xl text-[#F24E1E]"><img src="Assets/Icons (4).png" alt=""></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Monthly Commission</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Eu tellus quam id sed ultrices. Integer nunc lectus nisi, erat et ornare risus.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col items-center text-center bg-[#1a1035] rounded-2xl p-6 shadow-lg hover:-translate-y-2 hover:shadow-purple-700/40 transition duration-300">
+        <div class="bg-[#F24E1E]/10 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-headset text-3xl text-[#F24E1E]"><img src="Assets/ic_outline-headset-mic.png" alt=""></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">24/7 Support Team</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Eu tellus quam id sed ultrices. Integer nunc lectus nisi, erat et ornare risus.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute left-8 top-10 w-20 h-20  animate-bounce-slow opacity-90">
+     <img src="Assets/coin3.png" alt="Coin" class="w-full h-full"> 
+  </div>
+  <div class="absolute right-10 bottom-10 w-12 h-12 animate-bounce-slow  opacity-90">
+    <img src="Assets/coin2.png" alt="Coin" class="w-full h-full"> 
+  </div>
+</section>
+
+<section class="relative bg-[#0b011a] text-white py-16 px-6 lg:px-24 overflow-hidden">
+
+  <img src="Assets/coin3.png" alt="bitcoin-coin" class="hidden sm:block absolute left-4 top-1/4 w-20 h-20 transform animate-bounce opacity-80 pointer-events-none" />
+  <img src="Assets/coin4.png" alt="eth-coin" class="hidden sm:block absolute right-4 top-1/3 w-20 h-20 transform animate-bounce opacity-80 pointer-events-none" style="animation-duration:6s;" />
+
+ 
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-4xl md:text-5xl font-extrabold">30 Million Users Worldwide</h2>
+    <p class="mt-3 text-gray-400 max-w-2xl mx-auto">Trusted by millions of traders and investors across the globe — real stories from our community.</p>
+  </div>
+
+  <div class="max-w-6xl mx-auto relative">
+   
+    <button id="testimonials-prev" aria-label="previous" class="absolute -left-3 top-1/2 transform -translate-y-1/2 z-20 bg-transparent rounded-full w-12 h-12 flex items-center justify-center hover:shadow-lg hover:scale-105 transition focus:outline-none">
+      <svg class="w-6 h-6 text-white opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+
+    <button id="testimonials-next" aria-label="next" class="absolute -right-3 top-1/2 transform -translate-y-1/2 z-20 bg-transparent rounded-full w-12 h-12 flex items-center justify-center hover:shadow-lg hover:scale-105 transition focus:outline-none">
+      <svg class="w-6 h-6 text-white opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+    </button>
+
+    <!-- Slider container -->
+    <div id="testimonials-wrap" class="overflow-hidden">
+      <div id="testimonials" class="flex gap-6 transition-transform duration-500 will-change-transform">
+       
+        <article class="min-w-[320px] sm:min-w-[360px] md:min-w-[360px] bg-[#0b011a] border border-red-500 rounded-2xl shadow-lg p-6 flex flex-col justify-between transform hover:scale-105 hover:shadow-2xl transition-all duration-300">
+          <div>
+          <img src="Assets/ic_outline-format-quote.png" alt="" class="w-20 h-20 text-red-500 mb-4">
+            <p class="text-gray-200 leading-relaxed">This platform revolutionized my trading. Liquidity and execution are top tier — I can’t imagine trading anywhere else.</p>
+          </div>
+          <div class="mt-6 flex items-center gap-4">
+            <img src="Assets/Ellipse 6.png" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" />
+            <div class="text-left">
+              <div class="font-semibold">Cameron Williamson</div>
+              <div class="text-gray-400 text-sm">FX Trader</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="min-w-[320px] sm:min-w-[360px] md:min-w-[360px] bg-[#0b011a] border border-red-500 rounded-2xl shadow-lg p-6 flex flex-col justify-between transform hover:scale-105 hover:shadow-2xl transition-all duration-300">
+          <div>
+           <img src="Assets/ic_outline-format-quote.png" alt="" class="w-20 h-20 text-red-500 mb-4">
+            <p class="text-gray-200 leading-relaxed">Learning resources and analytics changed how I approach investing — the reports are concise and actionable.</p>
+          </div>
+          <div class="mt-6 flex items-center gap-4">
+            <img src="Assets/Ellipse 6 (1).png" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" />
+            <div class="text-left">
+              <div class="font-semibold">Bessie Cooper</div>
+              <div class="text-gray-400 text-sm">Stock Manager</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="min-w-[320px] sm:min-w-[360px] md:min-w-[360px] bg-[#0b011a] border border-red-500 rounded-2xl shadow-lg p-6 flex flex-col justify-between transform hover:scale-105 hover:shadow-2xl transition-all duration-300">
+          <div>
+           <img src="Assets/ic_outline-format-quote.png" alt="" class="w-20 h-20 text-red-500 mb-4">
+            <p class="text-gray-200 leading-relaxed">Customer support was fast and helpful when I needed to move funds. The UX is clean and simple.</p>
+          </div>
+           <div class="mt-6 flex items-center gap-4">
+            <img src="Assets/Ellipse 6 (2).png" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" />
+            <div class="text-left">
+              <div class="font-semibold">Albert Flores</div>
+              <div class="text-gray-400 text-sm">Crypto Analyst</div>
+            </div>
+          </div>
+          
+        </article>
+          <article class="min-w-[320px] sm:min-w-[360px] md:min-w-[360px] bg-[#0b011a] border border-red-500 rounded-2xl shadow-lg p-6 flex flex-col justify-between transform hover:scale-105 hover:shadow-2xl transition-all duration-300">
+          <div>
+          <img src="Assets/ic_outline-format-quote.png" alt="" class="w-20 h-20 text-red-500 mb-4">
+            <p class="text-gray-200 leading-relaxed">This platform revolutionized my trading. Liquidity and execution are top tier — I can’t imagine trading anywhere else.</p>
+          </div>
+          <div class="mt-6 flex items-center gap-4">
+            <img src="Assets/Ellipse 6.png" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" />
+            <div class="text-left">
+              <div class="font-semibold">Cameron Williamson</div>
+              <div class="text-gray-400 text-sm">FX Trader</div>
+            </div>
+          </div>
+        </article>
+
+          <article class="min-w-[320px] sm:min-w-[360px] md:min-w-[360px] bg-[#0b011a] border border-red-500 rounded-2xl shadow-lg p-6 flex flex-col justify-between transform hover:scale-105 hover:shadow-2xl transition-all duration-300">
+          <div>
+           <img src="Assets/ic_outline-format-quote.png" alt="" class="w-20 h-20 text-red-500 mb-4">
+            <p class="text-gray-200 leading-relaxed">Learning resources and analytics changed how I approach investing — the reports are concise and actionable.</p>
+          </div>
+          <div class="mt-6 flex items-center gap-4">
+            <img src="Assets/Ellipse 6 (1).png" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" />
+            <div class="text-left">
+              <div class="font-semibold">Bessie Cooper</div>
+              <div class="text-gray-400 text-sm">Stock Manager</div>
+            </div>
+          </div>
+        </article>
+
+          <article class="min-w-[320px] sm:min-w-[360px] md:min-w-[360px] bg-[#0b011a] border border-red-500 rounded-2xl shadow-lg p-6 flex flex-col justify-between transform hover:scale-105 hover:shadow-2xl transition-all duration-300">
+          <div>
+           <img src="Assets/ic_outline-format-quote.png" alt="" class="w-20 h-20 text-red-500 mb-4">
+            <p class="text-gray-200 leading-relaxed">Customer support was fast and helpful when I needed to move funds. The UX is clean and simple.</p>
+          </div>
+           <div class="mt-6 flex items-center gap-4">
+            <img src="Assets/Ellipse 6 (2).png" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" />
+            <div class="text-left">
+              <div class="font-semibold">Albert Flores</div>
+              <div class="text-gray-400 text-sm">Crypto Analyst</div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crypto Market Analysis -->
+  <div class="max-w-6xl mx-auto mt-16 text-center">
+    <h3 class="text-3xl font-bold">Crypto Market Analysis</h3>
+    <p class="mt-2 text-gray-400 max-w-xl mx-auto">Realtime insights, curated reports, and visual breakdowns so you stay ahead of the market.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+     
+      <div class="flex items-center gap-4 p-4 rounded-lg transition-transform hover:-translate-y-1 hover:shadow-lg">
+        <img src="Assets/box.png" alt="chart" class="w-28 h-20 rounded-md object-cover flex-shrink-0">
+        <div class="text-left">
+          <h4 class="font-semibold">Daily Market Pulse</h4>
+          <p class="text-gray-400 text-sm">Top movers, volatility summary and sentiment analysis for the last 24 hours.</p>
+          <a href="#" class="mt-2 inline-block text-red-500 underline hover:no-underline">Learn more →</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-4 rounded-lg transition-transform hover:-translate-y-1 hover:shadow-lg">
+        <img src="Assets/box 1.png" alt="chart" class="w-28 h-20 rounded-md object-cover flex-shrink-0">
+        <div class="text-left">
+          <h4 class="font-semibold">On-chain Signals</h4>
+          <p class="text-gray-400 text-sm">On-chain flow, whale moves and address activity visualized for quick decisions.</p>
+          <a href="#" class="mt-2 inline-block text-red-500 underline hover:no-underline">Learn more →</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-4 rounded-lg transition-transform hover:-translate-y-1 hover:shadow-lg">
+        <img src="Assets/box 2.png" alt="chart" class="w-28 h-20 rounded-md object-cover flex-shrink-0">
+        <div class="text-left">
+          <h4 class="font-semibold">Derivatives Watch</h4>
+          <p class="text-gray-400 text-sm">Funding rates, open interest and top liquidations across major exchanges.</p>
+          <a href="#" class="mt-2 inline-block text-red-500 underline hover:no-underline">Learn more →</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-4 rounded-lg transition-transform hover:-translate-y-1 hover:shadow-lg">
+        <img src="Assets/box 3.png" alt="chart" class="w-28 h-20 rounded-md object-cover flex-shrink-0">
+        <div class="text-left">
+          <h4 class="font-semibold">Token Research</h4>
+          <p class="text-gray-400 text-sm">In-depth token profiles: metrics, roadmap and community health indicators.</p>
+          <a href="#" class="mt-2 inline-block text-red-500 underline hover:no-underline">Learn more →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <button class="border border-red-500 px-6 py-3 uppercase font-semibold text-red-500 rounded-full hover:bg-red-500 hover:text-white active:scale-95 transition">ENROLL CRYPTO UNIVERSITY</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-gray-800 pt-8 text-gray-300">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 pb-6">
+      <div>
+        <h5 class="text-white font-bold text-lg mb-2">Krypto</h5>
+        <p class="text-gray-400 text-sm">Krypto is a leading crypto platform offering trading, research and educational material to millions worldwide.</p>
+      </div>
+
+      <div>
+        <h6 class="text-white font-semibold mb-2">Links</h6>
+        <ul class="text-sm space-y-1">
+          <li>How it works</li>
+          <li>Cryptos</li>
+          <li>Features</li>
+          <li>Testimonials</li>
+          <li>Blogs</li>
+        </ul>
+      </div>
+
+      <div>
+        <h6 class="text-white font-semibold mb-2">Legal</h6>
+        <ul class="text-sm space-y-1 text-gray-300">
+          <li>Terms of use</li>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Cookie Policy</li>
+        </ul>
+      </div>
+
+      <div>
+        <h6 class="text-white font-semibold mb-2">Newsletter</h6>
+        <p class="text-gray-400 text-sm mb-3">Get weekly market updates and educational content.</p>
+        <div class="flex gap-2">
+          <input type="email" placeholder="Your email" class="w-full rounded-md px-3 py-2 bg-[#0b011a] border border-gray-700 text-gray-200 focus:outline-none" />
+          <button class="px-4 py-2 bg-red-500 text-white rounded-md">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between text-sm text-gray-400 border-t border-gray-800 pt-4">
+      <div class="mb-2 md:mb-0">Privacy & Terms | Contact us</div>
+      <div class="mb-2 md:mb-0">© 2025</div>
+      <div class="flex gap-3">
+        <a href="#" aria-label="facebook" class="hover:text-white">Facebook</a>
+        <a href="#" aria-label="twitter" class="hover:text-white">Twitter</a>
+        <a href="#" aria-label="instagram" class="hover:text-white">Instagram</a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+      const countdown = () => {
+        const now = new Date();
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const diff = target - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('days').textContent = String(d).padStart(2, '0');
+        document.getElementById('hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+      };
+      setInterval(countdown, 1000);
+      countdown();
+
+  const buttons = document.querySelectorAll(".trade-btn");
+  const mainImage = document.getElementById("tradeImage");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const newImage = btn.getAttribute("data-image");
+      mainImage.style.opacity = 0;
+      setTimeout(() => {
+        mainImage.src = newImage;
+        mainImage.style.opacity = 1;
+      }, 300);
+
+      buttons.forEach((b) => b.classList.remove("active-btn"));
+      btn.classList.add("active-btn");
+    });
+  });
+
+
+
+  const carousel = document.getElementById("crypto-carousel");
+  const nextBtn = document.getElementById("next-btn");
+  const prevBtn = document.getElementById("prev-btn");
+
+  let index = 0;
+  const totalCards = carousel.children.length;
+  const visibleCards = 3;
+
+  function updateCarousel() {
+    carousel.style.transform = `translateX(-${index * (100 / visibleCards)}%)`;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (index < totalCards - visibleCards) index++;
+    else index = 0;
+    updateCarousel();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (index > 0) index--;
+    else index = totalCards - visibleCards;
+    updateCarousel();
+  });
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+  const track = document.getElementById('carouselTrack');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const cards = Array.from(document.querySelectorAll('.testimonial-card'));
+
+  let currentIndex = 0;
+
+  function getGap() {
+    const s = window.getComputedStyle(track);
+    const gap = s.getPropertyValue('gap') || s.getPropertyValue('column-gap') || '24px';
+    return parseFloat(gap);
+  }
+
+  function visibleCount() {
+    const w = window.innerWidth;
+    if (w >= 1024) return 3;
+    if (w >= 768) return 2;
+    return 1;
+  }
+
+  function cardFullWidth() {
+    if (!cards[0]) return 0;
+    const rect = cards[0].getBoundingClientRect();
+    return rect.width + getGap();
+  }
+
+  function maxIndex() {
+    return Math.max(0, cards.length - visibleCount());
+  }
+
+  function updateButtons() {
+    prevBtn.disabled = currentIndex <= 0;
+    nextBtn.disabled = currentIndex >= maxIndex();
+    prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+    nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+  }
+
+  function updateTrack() {
+    const offset = currentIndex * cardFullWidth();
+    track.style.transform = `translateX(-${offset}px)`;
+    updateButtons();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = Math.min(currentIndex + 1, maxIndex());
+    updateTrack();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = Math.max(currentIndex - 1, 0);
+    updateTrack();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      currentIndex = Math.min(currentIndex + 1, maxIndex());
+      updateTrack();
+    } else if (e.key === 'ArrowLeft') {
+      currentIndex = Math.max(currentIndex - 1, 0);
+      updateTrack();
+    }
+  });
+
+  let startX = 0;
+  let isDragging = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    track.style.transition = 'none';
+    track.setPointerCapture(e.pointerId);
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const baseOffset = currentIndex * cardFullWidth();
+    track.style.transform = `translateX(-${baseOffset - dx}px)`;
+  });
+
+  track.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.transition = 'transform 0.3s ease';
+    const dx = e.clientX - startX;
+    const threshold = cardFullWidth() / 4;
+    if (dx < -threshold) {
+      currentIndex = Math.min(currentIndex + 1, maxIndex());
+    } else if (dx > threshold) {
+      currentIndex = Math.max(currentIndex - 1, 0);
+    }
+    updateTrack();
+  });
+
+  track.addEventListener('pointercancel', () => {
+    isDragging = false;
+    track.style.transition = 'transform 0.3s ease';
+    updateTrack();
+  });
+
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      currentIndex = Math.min(currentIndex, maxIndex());
+      updateTrack();
+    }, 120);
+  });
+
+  updateTrack();
+});
+(function () {
+  const track = document.getElementById("testimonials");
+  const prev = document.getElementById("testimonials-prev");
+  const next = document.getElementById("testimonials-next");
+
+  if (!track || !prev || !next) return;
+
+  let currentIndex = 0;
+
+  function visibleCount() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  }
+
+  function slideTo(index) {
+    const cards = track.querySelectorAll("article");
+    const gap = parseFloat(getComputedStyle(track).gap) || 16;
+    const cardWidth = cards[0].getBoundingClientRect().width + gap;
+    const count = visibleCount();
+
+    const maxIndex = Math.max(0, cards.length - count);
+    currentIndex = Math.max(0, Math.min(index, maxIndex));
+
+    const offset = -currentIndex * cardWidth;
+    track.style.transform = `translateX(${offset}px)`;
+  }
+
+  prev.addEventListener("click", () => slideTo(currentIndex - 1));
+  next.addEventListener("click", () => slideTo(currentIndex + 1));
+
+  window.addEventListener("resize", () => slideTo(currentIndex));
+
+  slideTo(0);
+})();
+
+
+    </script>
+   
+  </body>
+  </html>
